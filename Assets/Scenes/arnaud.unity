@@ -537,12 +537,12 @@ GameObject:
   m_Component:
   - component: {fileID: 812846066}
   - component: {fileID: 812846065}
-  - component: {fileID: 812846064}
   - component: {fileID: 812846063}
+  - component: {fileID: 812846064}
   - component: {fileID: 812846067}
   m_Layer: 0
   m_Name: Square
-  m_TagString: AttackZone
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -605,7 +605,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7b9a7f743ae66b4aa76f8f4abf98892, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  isHold: 0
 --- !u!212 &812846065
 SpriteRenderer:
   serializedVersion: 2

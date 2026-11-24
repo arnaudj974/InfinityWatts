@@ -1,38 +1,49 @@
+using System.Collections;
 using UnityEngine;
 
 public class AttackZone : MonoBehaviour
 {
-    Camera cam;
-    TxtElec txtElec;
-    public bool isHold;
-    float delai;
-    float mult;
+    Elec elec;
+    float delaiHold = 0.2f;
+    bool isCoroutStarted;
+    Coroutine coroutHold;
 
     void Start()
     {
-        cam = Camera.main;
-        txtElec = FindFirstObjectByType<TxtElec>();
+        elec = FindFirstObjectByType<Elec>();
     }
 
-    void Update()
+    public void SetDelaiHold(float f)
     {
-        if (isHold)
+        delaiHold = f;
+    }
+
+    public void OnClick()
+    {
+        elec.AddShow();
+    }
+
+    public void StartHoldClick()
+    {
+        coroutHold = StartCoroutine(HoldClick());
+    }
+    public void StopHoldClick()
+    {
+        if (isCoroutStarted)
         {
-            txtElec.AddShow();
+            StopCoroutine(coroutHold);
+            isCoroutStarted = false;
         }
     }
-    public void Click(Vector2 screenPos)
-    {
-        Vector2 worldPos = cam.ScreenToWorldPoint(screenPos);
-        RaycastHit2D hit = Physics2D.Raycast(worldPos, Vector2.zero);
 
-        if (hit.collider != null)
+    IEnumerator HoldClick()
+    {
+        isCoroutStarted = true;
+        while (true)
         {
-            if (hit.collider.gameObject.CompareTag("AttackZone"))
-            {
-                txtElec.AddShow();
-            }
+            yield return new WaitForSeconds(delaiHold);
+            OnClick();
         }
     }
-
 }
+

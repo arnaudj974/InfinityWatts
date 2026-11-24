@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class TxtElec : MonoBehaviour
+public class Elec : MonoBehaviour
 {
     TextMeshProUGUI txt;
     int elec = 0;

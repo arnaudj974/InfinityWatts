@@ -6,51 +6,64 @@ public class ClickManager : MonoBehaviour
     NewActions controls;
     InputAction attackAction;
     AttackZone attackZone;
+    Camera cam;
     bool canHold;
 
     void Awake()
     {
+        cam = Camera.main;
         controls = new NewActions();
         attackAction = controls.Player.Clic;
-        attackZone = FindFirstObjectByType<AttackZone>();
-        //EnableHold();
+        EnableHold();
     }
     void OnEnable()
     {
         attackAction.Enable();
         attackAction.performed += OnClicPerformed;
-    }
-
-    public void EnableHold()
-    {
-        canHold = true;
         attackAction.started += OnClickStarted;
         attackAction.canceled += OnClickCancelled;
     }
 
     void OnDisable()
     {
-        if (canHold)
-        {
-            attackAction.started -= OnClickStarted;
-            attackAction.canceled -= OnClickCancelled;
-        }
+        attackAction.started -= OnClickStarted;
+        attackAction.canceled -= OnClickCancelled;
         attackAction.performed -= OnClicPerformed;
         attackAction.Disable();
     }
 
     void OnClicPerformed(InputAction.CallbackContext ctx)
     {
-        attackZone.Click(Pointer.current.position.ReadValue());
+        if (RaycastClic()) attackZone.OnClick();
     }
 
     void OnClickStarted(InputAction.CallbackContext ctx)
     {
-        attackZone.isHold = true;
+        if (canHold && RaycastClic()) attackZone.StartHoldClick();
     }
 
     void OnClickCancelled(InputAction.CallbackContext ctx)
     {
-        attackZone.isHold = false;
+        if (canHold && attackZone != null) attackZone.StopHoldClick();
+    }
+
+    bool RaycastClic()
+    {
+        Vector2 screenPos = Pointer.current.position.ReadValue();
+        if (float.IsInfinity(screenPos.x) || float.IsNaN(screenPos.x) || float.IsInfinity(screenPos.y) || float.IsNaN(screenPos.y))
+            return false;
+        Vector2 worldPos = cam.ScreenToWorldPoint(screenPos);
+        RaycastHit2D hit = Physics2D.Raycast(worldPos, Vector2.zero);
+
+        if (hit.collider != null)
+        {
+            if (TryGetComponent<AttackZone>(out attackZone)) return true;
+        }
+        return false;
+    }
+
+    public void EnableHold()
+    {
+        canHold = true;
     }
 }
