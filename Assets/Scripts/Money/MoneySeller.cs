@@ -11,7 +11,8 @@ public class MoneySeller : MonoBehaviour
     Button but;
     float prixVenteFix = 0.5f;
     float prixVenteTmp;
-    float var = 0.2f;
+    float varPos = 0.2f;
+    float varNeg = 0.2f;
     float timeMAJ = 2f;
 
     void Start()
@@ -36,7 +37,7 @@ public class MoneySeller : MonoBehaviour
     {
         while (true)
         {
-            prixVenteTmp = System.MathF.Round(Random.Range(prixVenteFix - var, prixVenteFix + var),2);
+            prixVenteTmp = System.MathF.Round(Random.Range(prixVenteFix - varNeg, prixVenteFix + varPos),2);
             txt.text = $" 1 Watt = {prixVenteTmp} €";
             txt.color = prixVenteTmp < prixVenteFix ? Color.red : Color.green;
             yield return new WaitForSeconds(timeMAJ);
@@ -49,9 +50,9 @@ public class MoneySeller : MonoBehaviour
         elecPlayer.ResetElec();
     }
 
-    public void SetPrixFix()
+    public void SetPrixFix(int i)
     {
-
+        prixVenteFix = i;
     }
 
 }

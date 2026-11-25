@@ -10,24 +10,18 @@ public class AttackZone : MonoBehaviour
     int elecBase = 1;
     int mult = 2;
     int pourcentageChanceBonus = 0;
+    float delaiPassif = 5f;
 
     void Start()
     {
         elec = FindFirstObjectByType<Elec>();
+        //StartClicPassif();
     }
 
-    public void SetDelaiHold(float f)
-    {
-        delaiHold = f;
-    }
-
-    int CalculValue()
-    {
-        return elecBase * Random.Range(0, 101) <= pourcentageChanceBonus ? mult : 1; 
-    }
     public void OnClick()
     {
-        elec.Add(CalculValue());
+        int value= elecBase * Random.Range(0, 101) <= pourcentageChanceBonus ? mult : 1;
+        elec.Add(value);
     }
 
     public void StartHoldClick()
@@ -51,6 +45,39 @@ public class AttackZone : MonoBehaviour
             yield return new WaitForSeconds(delaiHold);
             OnClick();
         }
+    }
+    public void SetDelaiHold(float f)
+    {
+        delaiHold = f;
+    }
+
+    public void StartClicPassif()
+    {
+        StartCoroutine(ClicPassif());
+    }
+
+    IEnumerator ClicPassif()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(delaiPassif);
+            OnClick();
+        }
+    }
+
+    public void SetDelaiPassif(float f)
+    {
+        delaiPassif = f;
+    }
+
+    public void SetMult(int i)
+    {
+        mult = i;
+    }
+
+    public void SetPourcentage(int i)
+    {
+        pourcentageChanceBonus = i;
     }
 }
 
