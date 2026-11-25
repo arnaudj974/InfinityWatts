@@ -5,8 +5,11 @@ public class AttackZone : MonoBehaviour
 {
     Elec elec;
     float delaiHold = 0.2f;
-    bool isCoroutStarted;
+    bool isCoroutHoldStarted;
     Coroutine coroutHold;
+    int elecBase = 1;
+    int mult = 2;
+    int pourcentageChanceBonus = 0;
 
     void Start()
     {
@@ -18,9 +21,13 @@ public class AttackZone : MonoBehaviour
         delaiHold = f;
     }
 
+    int CalculValue()
+    {
+        return elecBase * Random.Range(0, 101) <= pourcentageChanceBonus ? mult : 1; 
+    }
     public void OnClick()
     {
-        elec.AddShow();
+        elec.Add(CalculValue());
     }
 
     public void StartHoldClick()
@@ -29,16 +36,16 @@ public class AttackZone : MonoBehaviour
     }
     public void StopHoldClick()
     {
-        if (isCoroutStarted)
+        if (isCoroutHoldStarted)
         {
             StopCoroutine(coroutHold);
-            isCoroutStarted = false;
+            isCoroutHoldStarted = false;
         }
     }
 
     IEnumerator HoldClick()
     {
-        isCoroutStarted = true;
+        isCoroutHoldStarted = true;
         while (true)
         {
             yield return new WaitForSeconds(delaiHold);

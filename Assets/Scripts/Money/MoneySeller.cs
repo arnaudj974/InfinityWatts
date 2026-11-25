@@ -37,7 +37,7 @@ public class MoneySeller : MonoBehaviour
         while (true)
         {
             prixVenteTmp = System.MathF.Round(Random.Range(prixVenteFix - var, prixVenteFix + var),2);
-            txt.text = prixVenteTmp.ToString();
+            txt.text = $" 1 Watt = {prixVenteTmp} €";
             txt.color = prixVenteTmp < prixVenteFix ? Color.red : Color.green;
             yield return new WaitForSeconds(timeMAJ);
         }
@@ -47,6 +47,11 @@ public class MoneySeller : MonoBehaviour
     {
         moneyPlayer.AddShow((int)(elecPlayer.GetElec() * prixVenteTmp));
         elecPlayer.ResetElec();
+    }
+
+    public void SetPrixFix()
+    {
+
     }
 
 }
