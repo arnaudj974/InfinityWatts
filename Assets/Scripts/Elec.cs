@@ -17,4 +17,14 @@ public class Elec : MonoBehaviour
         elec++;
         txt.text = elec.ToString();
     }
+
+    public int GetElec()
+    {
+        return elec;
+    }
+    public void ResetElec()
+    {
+        elec = 0;
+        txt.text = elec.ToString();
+    }
 }
