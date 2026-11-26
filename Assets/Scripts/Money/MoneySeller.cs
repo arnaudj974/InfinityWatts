@@ -9,11 +9,11 @@ public class MoneySeller : MonoBehaviour
     Elec elecPlayer;
     TextMeshProUGUI txt;
     Button but;
-    float prixVenteFix = 0.5f;
+    float prixVenteFix = 1f;
     float prixVenteTmp;
-    float varPos = 0.2f;
-    float varNeg = 0.2f;
-    float timeMAJ = 2f;
+    float varPos = 0.3f; //pourcentage
+    float varNeg = 0.3f; //pourcentage
+    float timeMAJ = 1f;
 
     void Start()
     {
@@ -37,7 +37,7 @@ public class MoneySeller : MonoBehaviour
     {
         while (true)
         {
-            prixVenteTmp = System.MathF.Round(Random.Range(prixVenteFix - varNeg, prixVenteFix + varPos),2);
+            prixVenteTmp = System.MathF.Round(Random.Range(prixVenteFix - varNeg*prixVenteFix, prixVenteFix + varPos*prixVenteFix),2);
             txt.text = $" 1 Watt = {prixVenteTmp} €";
             txt.color = prixVenteTmp < prixVenteFix ? Color.red : Color.green;
             yield return new WaitForSeconds(timeMAJ);
@@ -53,6 +53,16 @@ public class MoneySeller : MonoBehaviour
     public void SetPrixFix(int i)
     {
         prixVenteFix = i;
+    }
+
+    public void SetVarPos(float f)
+    {
+        varPos = f;
+    }
+
+    public void SetVarNeg(float f)
+    {
+        varNeg = f;
     }
 
 }
