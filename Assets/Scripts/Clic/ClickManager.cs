@@ -8,6 +8,7 @@ public class ClickManager : MonoBehaviour
     AttackZone attackZone;
     Camera cam;
     bool canHold;
+    bool isHolding;
 
     void Awake()
     {
@@ -34,17 +35,24 @@ public class ClickManager : MonoBehaviour
 
     void OnClicPerformed(InputAction.CallbackContext ctx)
     {
-        if (RaycastClic()) attackZone.OnClick();
+        if (!canHold || attackZone==null) return;
+        isHolding = true;
+        attackZone.StartHoldClick();
     }
 
     void OnClickStarted(InputAction.CallbackContext ctx)
     {
-        if (canHold && RaycastClic()) attackZone.StartHoldClick();
+        isHolding = false;
+        RaycastClic();
     }
 
     void OnClickCancelled(InputAction.CallbackContext ctx)
     {
-        if (canHold && attackZone != null) attackZone.StopHoldClick();
+        if (attackZone == null) return;
+        if (isHolding) attackZone.StopHoldClick();
+        else attackZone.SimpleClick();
+        isHolding = false;
+        attackZone = null;
     }
 
     bool RaycastClic()

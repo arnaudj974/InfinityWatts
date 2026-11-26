@@ -98,7 +98,7 @@ public partial class @NewActions: IInputActionCollection2, IDisposable
                     ""id"": ""0c72982e-b063-4fb7-b612-e89607dd37e6"",
                     ""expectedControlType"": """",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Hold"",
                     ""initialStateCheck"": false,
                     ""priority"": 0
                 }
