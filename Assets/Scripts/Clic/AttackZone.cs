@@ -8,9 +8,12 @@ public class AttackZone : MonoBehaviour
     bool isCoroutHoldStarted;
     Coroutine coroutHold;
     int elecBase = 1;
-    int mult = 2;
+    int multBase = 1;
+    int multBonus = 2;
     int pourcentageChanceBonus = 0;
-    float delaiPassif = 5f;
+    float delaiPassif = 3f;
+    bool isCoroutClickPassifStarted;
+    Coroutine coroutPassif;
 
     void Start()
     {
@@ -20,13 +23,13 @@ public class AttackZone : MonoBehaviour
 
     public void OnClick()
     {
-        int value= elecBase * Random.Range(0, 101) <= pourcentageChanceBonus ? mult : 1;
+        int value = elecBase * multBase * Random.Range(0, 101) <= pourcentageChanceBonus ? multBonus : 1;
         elec.Add(value);
     }
 
     public void StartHoldClick()
     {
-        coroutHold = StartCoroutine(HoldClick());
+        if(!isCoroutHoldStarted) coroutHold = StartCoroutine(HoldClick());
     }
     public void StopHoldClick()
     {
@@ -53,11 +56,12 @@ public class AttackZone : MonoBehaviour
 
     public void StartClicPassif()
     {
-        StartCoroutine(ClicPassif());
+        if(!isCoroutClickPassifStarted) coroutPassif = StartCoroutine(ClicPassif());
     }
 
     IEnumerator ClicPassif()
     {
+        isCoroutClickPassifStarted = true;
         while (true)
         {
             yield return new WaitForSeconds(delaiPassif);
@@ -65,17 +69,26 @@ public class AttackZone : MonoBehaviour
         }
     }
 
+    public void SetElecBase(int i)
+    {
+        elecBase = i;
+    }
+    public void SetMult(int i)
+    {
+        multBase = i;
+    }
+
     public void SetDelaiPassif(float f)
     {
         delaiPassif = f;
     }
 
-    public void SetMult(int i)
+    public void SetMultBonus(int i)
     {
-        mult = i;
+        multBonus = i;
     }
 
-    public void SetPourcentage(int i)
+    public void SetPourcentageBonus(int i)
     {
         pourcentageChanceBonus = i;
     }
