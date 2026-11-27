@@ -46,7 +46,7 @@ public class MoneySeller : MonoBehaviour
 
     void Sell()
     {
-        moneyPlayer.AddShow((int)(elecPlayer.GetElec() * prixVenteTmp));
+        moneyPlayer.Sell((int)(elecPlayer.GetElec() * prixVenteTmp));
         elecPlayer.ResetElec();
     }
 

@@ -1,16 +1,13 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Video;
 
 public class AttackZone : MonoBehaviour
 {
-    VideoPlayer video;
+    Video video;
     Elec elec;
     float delaiHold = 0.2f;
     bool isCoroutHoldStarted;
     Coroutine coroutHold;
-    int elecBase = 1;
-    float multBase = 1;
     int multBonus = 2;
     int pourcentageChanceBonus = 0;
     float delaiPassif;
@@ -20,20 +17,25 @@ public class AttackZone : MonoBehaviour
     void Start()
     {
         elec = FindFirstObjectByType<Elec>();
-        video = GetComponent<VideoPlayer>();
-
+        video = GetComponent<Video>();
     }
 
-    public void OnClick()
+    void OnClick()
     {
-        int value = elecBase * multBase * Random.Range(0, 101) <= pourcentageChanceBonus ? multBonus : 1;
+        int value = Random.Range(0, 101) <= pourcentageChanceBonus ? multBonus : 1;
         elec.Add(value); 
-        video.Play();
+    }
+
+    public void SimpleClick()
+    {
+        video.PlaySec();
+        OnClick();
     }
 
     public void StartHoldClick()
     {
         if(!isCoroutHoldStarted) coroutHold = StartCoroutine(HoldClick());
+        video.Play();
     }
     public void StopHoldClick()
     {
@@ -54,6 +56,7 @@ public class AttackZone : MonoBehaviour
             OnClick();
         }
     }
+
     public void SetDelaiHold(float f)
     {
         delaiHold = f;
@@ -72,15 +75,6 @@ public class AttackZone : MonoBehaviour
             yield return new WaitForSeconds(delaiPassif);
             OnClick();
         }
-    }
-
-    public void SetElecBase(int i)
-    {
-        elecBase = i;
-    }
-    public void SetMult(float f)
-    {
-        multBase = f;
     }
 
     public void SetDelaiPassif(float f)

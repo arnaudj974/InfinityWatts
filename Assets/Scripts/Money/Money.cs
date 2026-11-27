@@ -11,7 +11,7 @@ public class Money : MonoBehaviour
         Show();
     }
 
-    public void AddShow(int mon)
+    public void Sell(int mon)
     {
         money += mon;
         Show();
@@ -27,8 +27,12 @@ public class Money : MonoBehaviour
         return money;
     }
 
-    public void SetMoney(int mon)
+    public bool Buy(int mon)
     {
+        if (mon > money) return false;
+
         money -= mon;
+        Show();
+        return true;
     }
 }
