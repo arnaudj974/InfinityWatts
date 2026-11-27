@@ -1,26 +1,38 @@
+using System.Globalization;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ClickUpgrade : MonoBehaviour
 {
+    Money money;
     AttackZone attackZone;
-    int lvlUpgrade;
+    Button button;
+    int lvlUpgrade=-1;
+    int price=0;
+    TextMeshProUGUI text;
     void Start()
     {
+        money = FindFirstObjectByType<Money>();
         attackZone = FindFirstObjectByType<AttackZone>();
+        button = GameObject.FindGameObjectWithTag("Buttonclic").GetComponent<Button>();
+        text = button.transform.GetComponentInChildren<TextMeshProUGUI>();
+        UpgradeBonus();
     }
 
     [ContextMenu("Upgrade++")]
     public void UpgradeBonus()
     {
-        Upgrade(lvlUpgrade + 1);
+        if(money.Buy(price)) Upgrade(lvlUpgrade + 1);
     }
 
     public void Upgrade(int i)
     {
-        if (i > lvlUpgrade && i<8)
+        if (i > lvlUpgrade && i < 8)
         {
             switch (i)
             {
+                case 0: Upgrade0(); break;
                 case 1: Upgrade1(); break;
                 case 2: Upgrade2(); break;
                 case 3: Upgrade3(); break;
@@ -33,49 +45,63 @@ public class ClickUpgrade : MonoBehaviour
         }
     }
 
+    void Upgrade0()
+    {
+        button.onClick.AddListener(UpgradeBonus);
+        price = 200;
+        text.text = "Clic passif\r\nClic automatique toutes les 5 secondes\r\n"+price.ToString("N0", new CultureInfo("fr-FR"))+" €";  
+    }
+
     void Upgrade1()
     {
         attackZone.SetDelaiPassif(5f);
         attackZone.StartClicPassif();
-        string s = "Clic passif\r\n\r\nClic automatique toutes les 5 secondes";
-    }
+        price = 600;
+        text.text = "Clic bonus\r\n10 % de chances de faire un clic critique x2\r\n" + price.ToString("N0", new CultureInfo("fr-FR")) + " €"; 
+     }
 
     void Upgrade2()
     {
         attackZone.SetMultBonus(2);
         attackZone.SetPourcentageBonus(10);
-        string s = "Clic bonus\r\n\r\n10 % de chances de faire un clic critique x2";
+        price = 12000;
+        text.text = "Clic en continu\r\nDébloque le maintien du doigt\r\n" + price.ToString("N0", new CultureInfo("fr-FR")) + " €";
     }
 
     void Upgrade3()
     {
         FindFirstObjectByType<ClickManager>().EnableHold();
-        string s = "Clic en continu\r\n\r\nDébloque le maintien du doigt";
+        price = 75000;
+        text.text = "Automatisation classique\r\n1 clic automatique toutes les 2 secondes\r\n" + price.ToString("N0", new CultureInfo("fr-FR")) + " €";
     }
 
     void Upgrade4()
     {
         attackZone.SetDelaiPassif(2f);
-        string s = "Automatisation classique\r\n\r\n1 clic automatique toutes les 2 secondes";
-    }
+        price = 480000;
+        text.text= "Surcharge électrique\r\n20 % de chances de faire un clic critique x3\r\n" + price.ToString("N0", new CultureInfo("fr-FR")) + " €";
+      }
 
     void Upgrade5()
     {
         attackZone.SetMultBonus(3);
         attackZone.SetPourcentageBonus(20);
-        string s = "Surcharge électrique\r\n\r\n20 % de chances de faire un clic critique x3";
+        price = 8000000;
+        text.text= "Automatisation avancée\r\n1 clic automatique toute les 0.5 seconde\r\n" + price.ToString("N0", new CultureInfo("fr-FR")) + " €";
     }
 
     void Upgrade6()
     {
         attackZone.SetDelaiPassif(0.5f);
-        string s = "Automatisation avancée\r\n1 clic automatique toute les 0.5 seconde";
+        price = 50000000;
+        text.text= "Surcharge nucléaire \r\n40 % de chances de faire un clique critique x4\r\n" + price.ToString("N0", new CultureInfo("fr-FR")) + " €";   
     }
 
     void Upgrade7()
     {
         attackZone.SetMultBonus(4);
         attackZone.SetPourcentageBonus(40);
-        string s = "Surcharge nucléaire \r\n\r\n40 % de chances de faire un clique critique x4";
+        text.text = "Toutes les upgrades de clic sont débloquées !";
+        button.enabled = false;
     }
 }

@@ -9,13 +9,14 @@ public class ClickManager : MonoBehaviour
     Camera cam;
     bool canHold;
     bool isHolding;
+    public static bool InputBlocked;
 
     void Awake()
     {
         cam = Camera.main;
         controls = new NewActions();
         attackAction = controls.Player.Clic;
-        EnableHold();
+        //EnableHold();
     }
     void OnEnable()
     {
@@ -57,6 +58,8 @@ public class ClickManager : MonoBehaviour
 
     bool RaycastClic()
     {
+        if (InputBlocked) return false;
+
         Vector2 screenPos = Pointer.current.position.ReadValue();
         if (float.IsInfinity(screenPos.x) || float.IsNaN(screenPos.x) || float.IsInfinity(screenPos.y) || float.IsNaN(screenPos.y))
             return false;
