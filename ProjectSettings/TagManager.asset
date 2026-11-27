@@ -5,10 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - AttackZone
-  - Buttonamelio
-  - Panelamelio
-  - Buttonclic
-  - Buttonmoney
+  - Upgrade
   layers:
   - Default
   - TransparentFX
