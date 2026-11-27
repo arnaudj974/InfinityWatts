@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-public class MenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
+public class MenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler
 {
     private string type;
     private RawImage rawImage;
@@ -29,11 +29,6 @@ public class MenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public void OnPointerDown(PointerEventData eventData)
     {
         rawImage.texture = Resources.Load<Texture2D>(Database.GetPath(type, "push"));
-    }
-
-    public void OnPointerUp(PointerEventData eventData)
-    {
-        rawImage.texture = Resources.Load<Texture2D>(Database.GetPath(type, "base"));
     }
 
 }
