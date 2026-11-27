@@ -4,12 +4,12 @@ public class Generator
 {
     //public string[] generator = new string[] { "Pédale" , "Groupe électrogène" , "Panneau solaire" , "Éolienne" , "Barrage" , "Centre biofuel" , "Centrale nucléaire" };
     public string name;
-    public double price;
-    public double baseProduction;
+    public int price;
+    public int baseProduction;
     public bool isUnlocked = false;
     public List<Upgrade> upgrade = new List<Upgrade>();
 
-    public Generator(string name, double price, double baseProduction)
+    public Generator(string name, int price, int baseProduction)
     {
         this.name = name;
         this.price = price;
