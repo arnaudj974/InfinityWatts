@@ -67,7 +67,7 @@ public class MoneyUpgrade : MonoBehaviour
     void Upgrade7()
     {
         money.SetPrixFix(1.6f);
-        string s = "Marché international\r\nPrix de vente = 1.60€"
+        string s = "Marché international\r\nPrix de vente = 1.60€";
     }
 
 }
