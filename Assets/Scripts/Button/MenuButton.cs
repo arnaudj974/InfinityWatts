@@ -1,25 +1,36 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
-public class MenuButton : MonoBehaviour
+public class MenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler
 {
-    RawImage rawImage;
-    Dictionary<string,string> pathResource = new Dictionary<string, string>()
-    {
-        {"base", "Resources/UI/Button/Store/button-store-base"},
-        {"hover", "Resources/UI/Button/Store/button-store-hover"},
-        {"push", "Resources/UI/Button/Store/button-store-push"}
-    };
+    private string type;
+    private RawImage rawImage;
+    private float scale = 2.5f;
+
     void Start()
     {
+        type = gameObject.tag.ToLower();
+        transform.localScale = scale * Vector3.one;
         rawImage = GetComponent<RawImage>();
-        rawImage.texture = Resources.Load<Texture2D>(pathResource["base"]);
+        rawImage.texture = Resources.Load<Texture2D>(ButtonDatabase.GetPath(type, "base"));
+        Debug.Log(ButtonDatabase.GetPath(type, "base"));
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnPointerEnter(PointerEventData eventData)
     {
-        
+        rawImage.texture = Resources.Load<Texture2D>(ButtonDatabase.GetPath(type, "hover"));
     }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        rawImage.texture = Resources.Load<Texture2D>(ButtonDatabase.GetPath(type, "base"));
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        rawImage.texture = Resources.Load<Texture2D>(ButtonDatabase.GetPath(type, "push"));
+    }
+
+
 }
