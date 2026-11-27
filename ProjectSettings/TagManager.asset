@@ -6,6 +6,15 @@ TagManager:
   tags:
   - AttackZone
   - Upgrade
+  - Store
+  - Generator
+  - Nuclear
+  - Base
+  - Windmill
+  - Bicycle
+  - Biofuel
+  - Solar
+  - Hydroelectricity
   layers:
   - Default
   - TransparentFX
