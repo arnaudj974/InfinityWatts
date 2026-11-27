@@ -22,7 +22,7 @@ public class AttackZone : MonoBehaviour
 
     void OnClick()
     {
-        int value = Random.Range(0, 101) <= pourcentageChanceBonus ? multBonus : 1;
+        int value = Random.Range(1, 101) <= pourcentageChanceBonus ? multBonus : 1;
         elec.Add(value); 
     }
 

@@ -5,7 +5,7 @@ public class Money : MonoBehaviour
 {
     TextMeshProUGUI txt;
     int money = 0;
-    void Start()
+    void Awake()
     {
         txt = GetComponent<TextMeshProUGUI>();
         Show();
