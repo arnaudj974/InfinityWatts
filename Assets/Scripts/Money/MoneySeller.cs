@@ -11,8 +11,8 @@ public class MoneySeller : MonoBehaviour
     Button but;
     float prixVenteFix = 1f;
     float prixVenteTmp;
-    float varPos = 0.3f; //pourcentage
-    float varNeg = 0.3f; //pourcentage
+    float varPos = 0.1f; //pourcentage
+    float varNeg = 0.5f; //pourcentage
     float timeMAJ = 1f;
 
     void Start()
@@ -50,9 +50,9 @@ public class MoneySeller : MonoBehaviour
         elecPlayer.ResetElec();
     }
 
-    public void SetPrixFix(int i)
+    public void SetPrixFix(float f)
     {
-        prixVenteFix = i;
+        prixVenteFix = f;
     }
 
     public void SetVarPos(float f)

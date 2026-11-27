@@ -17,7 +17,7 @@ public class ClickUpgrade : MonoBehaviour
 
     public void Upgrade(int i)
     {
-        if (i > lvlUpgrade)
+        if (i > lvlUpgrade && i<8)
         {
             switch (i)
             {
@@ -37,38 +37,45 @@ public class ClickUpgrade : MonoBehaviour
     {
         attackZone.SetDelaiPassif(5f);
         attackZone.StartClicPassif();
+        string s = "Clic passif\r\n\r\nClic automatique toutes les 5 secondes";
     }
 
     void Upgrade2()
     {
         attackZone.SetMultBonus(2);
         attackZone.SetPourcentageBonus(10);
+        string s = "Clic bonus\r\n\r\n10 % de chances de faire un clic critique x2";
     }
 
     void Upgrade3()
     {
         FindFirstObjectByType<ClickManager>().EnableHold();
+        string s = "Clic en continu\r\n\r\nDébloque le maintien du doigt";
     }
 
     void Upgrade4()
     {
         attackZone.SetDelaiPassif(2f);
+        string s = "Automatisation classique\r\n\r\n1 clic automatique toutes les 2 secondes";
     }
 
     void Upgrade5()
     {
         attackZone.SetMultBonus(3);
         attackZone.SetPourcentageBonus(20);
+        string s = "Surcharge électrique\r\n\r\n20 % de chances de faire un clic critique x3";
     }
 
     void Upgrade6()
     {
         attackZone.SetDelaiPassif(0.5f);
+        string s = "Automatisation avancée\r\n1 clic automatique toute les 0.5 seconde";
     }
 
     void Upgrade7()
     {
         attackZone.SetMultBonus(4);
         attackZone.SetPourcentageBonus(40);
+        string s = "Surcharge nucléaire \r\n\r\n40 % de chances de faire un clique critique x4";
     }
 }
