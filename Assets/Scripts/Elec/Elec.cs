@@ -10,8 +10,12 @@ public class Elec : MonoBehaviour
     int battery = 100;
     int elecBase = 5;
     float multBase = 1;
+    string s_elecPlayer = "elecPlayer";
+    string s_battery = "elecBattery";
+    string s_elecBase = "elecBase";
+    string s_multBase = "elecMultBase";
 
-    void Start()
+    void Awake()
     {
         video = FindFirstObjectByType<Video>();
         video.SetPlaySpeed(multBase);
@@ -33,6 +37,7 @@ public class Elec : MonoBehaviour
     {
         txt.text = elecPlayer.ToString();
         elecSlider.SetValue(elecPlayer);
+        elecSlider.SetMaxValue(battery);
     }
 
     public int GetElec()
@@ -56,9 +61,39 @@ public class Elec : MonoBehaviour
     {
         elecBase = i;
     }
+
     public void SetMult(float f)
     {
         multBase = f;
         video.SetPlaySpeed(f);
+    }
+
+    void Save()
+    {
+        SaveManager.Instance.SetValue(s_elecBase, elecBase);
+        SaveManager.Instance.SetValue(s_elecPlayer, elecPlayer);
+        SaveManager.Instance.SetValue(s_battery, battery);
+        SaveManager.Instance.SetValue(s_multBase, multBase);
+    }
+
+    void Load()
+    {
+        elecBase=SaveManager.Instance.GetValue(s_elecBase);
+        elecPlayer=SaveManager.Instance.GetValue(s_elecPlayer);
+        battery=SaveManager.Instance.GetValue(s_battery);
+        multBase=SaveManager.Instance.GetValue(s_multBase, true);
+        Show();
+    }
+
+    void OnEnable()
+    {
+        SaveManager.OnLoad += Load;
+        SaveManager.OnSave += Save;
+    }
+
+    void OnDisable()
+    {
+        SaveManager.OnLoad -= Load;
+        SaveManager.OnSave -= Save;
     }
 }

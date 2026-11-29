@@ -8,22 +8,28 @@ public class ClickUpgrade : MonoBehaviour
     Money money;
     AttackZone attackZone;
     Button button;
+    string s_lvl = "ClickUpgradeLvl";
     int lvlUpgrade=-1;
     int price=0;
     TextMeshProUGUI text;
-    void Start()
+    void Awake()
     {
         money = FindFirstObjectByType<Money>();
         attackZone = FindFirstObjectByType<AttackZone>();
         button = GameObject.FindGameObjectWithTag("Buttonclic").GetComponent<Button>();
         text = button.transform.GetComponentInChildren<TextMeshProUGUI>();
-        UpgradeBonus();
+        UpgradeBonus(true);
     }
 
     [ContextMenu("Upgrade++")]
-    public void UpgradeBonus()
+    public void UpgradeBonus(bool free)
     {
-        if(money.Buy(price)) Upgrade(lvlUpgrade + 1);
+        if (money.Buy(price) || free) Upgrade(lvlUpgrade + 1);
+    }
+
+    void Update()
+    {
+        button.interactable = money.GetMoney() >= price ? true : false;
     }
 
     public void Upgrade(int i)
@@ -47,7 +53,7 @@ public class ClickUpgrade : MonoBehaviour
 
     void Upgrade0()
     {
-        button.onClick.AddListener(UpgradeBonus);
+        button.onClick.AddListener(() => UpgradeBonus(false));
         price = 200;
         text.text = "Clic passif\r\nClic automatique toutes les 5 secondes\r\n"+price.ToString("N0", new CultureInfo("fr-FR"))+" €";  
     }
@@ -102,6 +108,31 @@ public class ClickUpgrade : MonoBehaviour
         attackZone.SetMultBonus(4);
         attackZone.SetPourcentageBonus(40);
         text.text = "Toutes les upgrades de clic sont débloquées !";
-        button.enabled = false;
+        button.interactable = false;
+    }
+
+    void Save()
+    {
+        SaveManager.Instance.SetValue(s_lvl, lvlUpgrade);
+    }
+
+    void Load()
+    {
+        while (lvlUpgrade < SaveManager.Instance.GetValue(s_lvl))
+        {
+            UpgradeBonus(true);
+        }
+    }
+
+    void OnEnable()
+    {
+        SaveManager.OnLoad += Load;
+        SaveManager.OnSave += Save;
+    }
+
+    void OnDisable()
+    {
+        SaveManager.OnLoad -= Load;
+        SaveManager.OnSave -= Save;
     }
 }

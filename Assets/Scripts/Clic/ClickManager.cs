@@ -49,15 +49,20 @@ public class ClickManager : MonoBehaviour
 
     void OnClickCancelled(InputAction.CallbackContext ctx)
     {
-        if (attackZone == null) return;
-        if (isHolding) attackZone.StopHoldClick();
-        else attackZone.SimpleClick();
-        isHolding = false;
+        AttackZone zone = attackZone;
+        bool wasHolding = isHolding;
         attackZone = null;
+        isHolding = false;
+
+        if (zone == null) return;
+
+        if (wasHolding) zone.StopHoldClick();
+        else zone.SimpleClick();
     }
 
     bool RaycastClic()
     {
+        attackZone = null;
         if (InputBlocked) return false;
 
         Vector2 screenPos = Pointer.current.position.ReadValue();
@@ -68,7 +73,7 @@ public class ClickManager : MonoBehaviour
 
         if (hit.collider != null)
         {
-            if (TryGetComponent<AttackZone>(out attackZone)) return true;
+            if (hit.collider.TryGetComponent<AttackZone>(out attackZone)) return true;
         }
         return false;
     }

@@ -8,23 +8,29 @@ public class MoneyUpgrade : MonoBehaviour
     MoneySeller moneySeller;
     Money money;
     Button button;
+    string s_lvl = "MoneyUpgradeLvl";
     int lvlUpgrade = -1;
     int price = 0;
     TextMeshProUGUI text;
 
-    void Start()
+    void Awake()
     {
         moneySeller = FindFirstObjectByType<MoneySeller>();
         money = FindFirstObjectByType<Money>();
         button = GameObject.FindGameObjectWithTag("Buttonmoney").GetComponent<Button>();
         text = button.transform.GetComponentInChildren<TextMeshProUGUI>();
-        UpgradeBonus();
+        UpgradeBonus(true);
+    }
+
+    void Update()
+    {
+        button.interactable = money.GetMoney() >= price ? true : false;
     }
 
     [ContextMenu("Upgrade++")]
-    public void UpgradeBonus()
+    public void UpgradeBonus(bool free)
     {
-        if(money.Buy(price)) Upgrade(lvlUpgrade + 1);
+        if(money.Buy(price)||free) Upgrade(lvlUpgrade + 1);
     }
 
     public void Upgrade(int i)
@@ -48,7 +54,7 @@ public class MoneyUpgrade : MonoBehaviour
 
     void Upgrade0()
     {
-        button.onClick.AddListener(UpgradeBonus);
+        button.onClick.AddListener(()=>UpgradeBonus(false));
         price = 190;
         text.text = "Réduction des pertes\r\nVariance basse (50% -> 30%)\r\n"+ price.ToString("N0", new CultureInfo("fr-FR")) + " €";
     }
@@ -93,7 +99,31 @@ public class MoneyUpgrade : MonoBehaviour
     {
         moneySeller.SetPrixFix(1.6f);
         text.text = "Toutes les upgrades de cente sont débloquées !";
-        button.enabled = false;
+        button.interactable = false;
     }
 
+    void Save()
+    {
+        SaveManager.Instance.SetValue(s_lvl, lvlUpgrade);
+    }
+
+    void Load()
+    {
+        while (lvlUpgrade < SaveManager.Instance.GetValue(s_lvl))
+        {
+            UpgradeBonus(true);
+        }
+    }
+
+    void OnEnable()
+    {
+        SaveManager.OnLoad += Load;
+        SaveManager.OnSave += Save;
+    }
+
+    void OnDisable()
+    {
+        SaveManager.OnLoad -= Load;
+        SaveManager.OnSave -= Save;
+    }
 }

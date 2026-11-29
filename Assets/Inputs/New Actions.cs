@@ -106,17 +106,6 @@ public partial class @NewActions: IInputActionCollection2, IDisposable
             ""bindings"": [
                 {
                     ""name"": """",
-                    ""id"": ""f85ab78e-bc38-4b3e-9cb2-5feffb2e15aa"",
-                    ""path"": ""<Mouse>/leftButton"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Clic"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""44c938fa-357b-4e0e-b76e-c459ed379da7"",
                     ""path"": ""<Pointer>/press"",
                     ""interactions"": """",

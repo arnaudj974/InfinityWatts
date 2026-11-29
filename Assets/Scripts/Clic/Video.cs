@@ -8,10 +8,13 @@ public class Video : MonoBehaviour
     Coroutine coroutPlay;
     bool isCoroutPlayStarted;
     float timePlay=0.1f;
+    int ind;
+    string s_ind="VideoIndex";
 
-    void Start()
+    void Awake()
     {
         video = GetComponent<VideoPlayer>();
+        SetVideo();
     }
 
     public void SetPlaySpeed(float f)
@@ -29,19 +32,67 @@ public class Video : MonoBehaviour
         video.Pause();
     }
 
-    public void PlaySec()
+    public void PlaySec(bool nul)
     {
         if (isCoroutPlayStarted) StopCoroutine(coroutPlay);
-        coroutPlay = StartCoroutine(PlayPause());
+        coroutPlay = StartCoroutine(PlayPause(nul));
     }
 
-    IEnumerator PlayPause()
+    IEnumerator PlayPause(bool nul)
     {
         isCoroutPlayStarted = true;
         Play();
-        yield return new WaitForSeconds(timePlay);
+        if (nul) yield return null;
+        else yield return new WaitForSeconds(timePlay);
         Pause();
         isCoroutPlayStarted = false;
+    }
+
+    void SetVideo()
+    {
+        string fileName;
+        fileName = ind switch
+        {
+            2 => "electrogen",
+            3 => "panneauSolaire",
+            4 => "eolienne",
+            5 => "barrage",
+            6 => "biofuel",
+            7 => "nuclear",
+            1 or _ => "velo"
+        };
+        video.clip = Resources.Load<VideoClip>("Video/" + fileName);
+        PlaySec(true);
+    }
+
+    public void SetIndex(int i)
+    {
+        ind = i;
+        SetVideo();
+        SaveManager.Instance.SetValue(s_ind, ind);
+    }
+
+    void Load()
+    {
+        ind = SaveManager.Instance.GetValue(s_ind);
+        SetVideo();
+    }
+
+    void Save()
+    {
+        SaveManager.Instance.SetValue(s_ind, ind);
+    }
+
+    void OnEnable()
+    {
+        SaveManager.OnLoad += Load;
+        SaveManager.OnSave += Save;
+    }
+
+    void OnDisable()
+    {
+        SaveManager.OnLoad -= Load;
+        SaveManager.OnSave -= Save;
     }
 
 }

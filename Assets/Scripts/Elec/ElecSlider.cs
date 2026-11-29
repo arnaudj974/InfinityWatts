@@ -5,7 +5,7 @@ public class ElecSlider : MonoBehaviour
 {
     Slider slider;
 
-    void Start()
+    void Awake()
     {
         slider = GetComponent<Slider>();
     }

@@ -5,6 +5,7 @@ public class Money : MonoBehaviour
 {
     TextMeshProUGUI txt;
     int money = 0;
+    string s_money = "MoneyPlayer";
     void Awake()
     {
         txt = GetComponent<TextMeshProUGUI>();
@@ -34,5 +35,28 @@ public class Money : MonoBehaviour
         money -= mon;
         Show();
         return true;
+    }
+
+    void Save()
+    {
+        SaveManager.Instance.SetValue(s_money, money);
+    }
+
+    void Load()
+    {
+        money = SaveManager.Instance.GetValue(s_money);
+        Show();
+    }
+
+    void OnEnable()
+    {
+        SaveManager.OnLoad += Load;
+        SaveManager.OnSave += Save;
+    }
+
+    void OnDisable()
+    {
+        SaveManager.OnLoad -= Load;
+        SaveManager.OnSave -= Save;
     }
 }

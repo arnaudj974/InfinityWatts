@@ -1,0 +1,595 @@
+fileFormatVersion: 2
+guid: 872805bf45f5755449947069b5673a22
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5384029414953167499
+    second: "Grille n\xE9on Infinity Watts en mouvement_0"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.50480676, y: 0.5711336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 575567dd5c51845b0800000000000000
+      internalID: -5384029414953167499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_1"
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 768
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5086522, y: 0.57221127}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32e8825e8e961c74aae4e51f5c72514a
+      internalID: 1918114416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_2"
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 768
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5107841, y: 0.570812}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f47d900d8f58b7c4397f51b41177cb20
+      internalID: 1710911021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_3"
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 768
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.51232445, y: 0.5725391}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa0af3518cb1d954fb2da47e6dbcb766
+      internalID: 1770133894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_4"
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 768
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5214984, y: 0.5724609}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79aca02a0a741d044aeaefba863acbe7
+      internalID: -2138953273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_5"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5030812, y: 0.5362694}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c641b988b14b5a140832c202187acbf2
+      internalID: -1756061698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_6"
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 512
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.50616235, y: 0.5362694}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3b3a812c147aff45bbc20737c4b68a5
+      internalID: 175718246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_7"
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 513
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5107841, y: 0.5345423}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 777c9582b73d26e4cbba53c65e3d38ba
+      internalID: -845807623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_8"
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 513
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5138654, y: 0.53116655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5648d700a7ce8f2479fe2ddc0bb18a50
+      internalID: 797599704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_9"
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 512
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.52002716, y: 0.5328152}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88d7b45ba2aad8346b9ca5748bd08d99
+      internalID: -250979644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_10"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 257
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5015406, y: 0.49827278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1869e0213cb4c684faac4373343e61b9
+      internalID: -79246906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_11"
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 256
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5077029, y: 0.49999988}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23b3442e8c54f714ca1c32206beed968
+      internalID: 502866376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_12"
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 256
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5107841, y: 0.49654567}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 386da9c7f39f6e943b046cc544b9364e
+      internalID: -133966901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_13"
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 256
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5169463, y: 0.49827278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bbd826df02d50842b5279527887d6b8
+      internalID: 1926594762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_14"
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 256
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.519957, y: 0.5008241}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 551a88b323dddab409303546f143f4bb
+      internalID: 1992620084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_15"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5022759, y: 0.45917615}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d96e93525e9f1604fa46b4d628d94feb
+      internalID: -400618139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_16"
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 0
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.51137954, y: 0.45662463}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 686b057597e30dd4e8eea95e7337dfb9
+      internalID: 1394336822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_17"
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 0
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.50924355, y: 0.45682168}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90f5f5ea603af5f4bbb48d5b4ec6a12c
+      internalID: -27768936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_18"
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 0
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5138654, y: 0.46102187}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 731215f9883d2ee4793b50612728970e
+      internalID: -828567998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Grille n\xE9on Infinity Watts en mouvement_19"
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 0
+        width: 287
+        height: 256
+      alignment: 9
+      pivot: {x: 0.517764, y: 0.46151742}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f1a96a52e06cd243a27a437f20609b5
+      internalID: 1087980786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2d1507681ae05d0498c842df2b934c53
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":4.0},"gridSpriteSize":{"x":287.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      "Grille n\xE9on Infinity Watts en mouvement_0": -5384029414953167499
+      "Grille n\xE9on Infinity Watts en mouvement_1": 1918114416
+      "Grille n\xE9on Infinity Watts en mouvement_10": -79246906
+      "Grille n\xE9on Infinity Watts en mouvement_11": 502866376
+      "Grille n\xE9on Infinity Watts en mouvement_12": -133966901
+      "Grille n\xE9on Infinity Watts en mouvement_13": 1926594762
+      "Grille n\xE9on Infinity Watts en mouvement_14": 1992620084
+      "Grille n\xE9on Infinity Watts en mouvement_15": -400618139
+      "Grille n\xE9on Infinity Watts en mouvement_16": 1394336822
+      "Grille n\xE9on Infinity Watts en mouvement_17": -27768936
+      "Grille n\xE9on Infinity Watts en mouvement_18": -828567998
+      "Grille n\xE9on Infinity Watts en mouvement_19": 1087980786
+      "Grille n\xE9on Infinity Watts en mouvement_2": 1710911021
+      "Grille n\xE9on Infinity Watts en mouvement_3": 1770133894
+      "Grille n\xE9on Infinity Watts en mouvement_4": -2138953273
+      "Grille n\xE9on Infinity Watts en mouvement_5": -1756061698
+      "Grille n\xE9on Infinity Watts en mouvement_6": 175718246
+      "Grille n\xE9on Infinity Watts en mouvement_7": -845807623
+      "Grille n\xE9on Infinity Watts en mouvement_8": 797599704
+      "Grille n\xE9on Infinity Watts en mouvement_9": -250979644
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

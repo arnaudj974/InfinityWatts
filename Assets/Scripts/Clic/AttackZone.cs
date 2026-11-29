@@ -28,7 +28,7 @@ public class AttackZone : MonoBehaviour
 
     public void SimpleClick()
     {
-        video.PlaySec();
+        video.PlaySec(false);
         OnClick();
     }
 
