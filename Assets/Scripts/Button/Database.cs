@@ -20,7 +20,8 @@ public class Database : ScriptableObject
     private static Dictionary<string, ButtonPath> buttonData = new Dictionary<string, ButtonPath>(){
     {"store", new ButtonPath("UI/Button/Store/button-store-base", "UI/Button/Store/button-store-hover", "UI/Button/Store/button-store-push")},
     {"upgrade", new ButtonPath("UI/Button/Upgrade/button-upgrade-base", "UI/Button/Upgrade/button-upgrade-hover", "UI/Button/Upgrade/button-upgrade-push")},
-    {"base", new ButtonPath(new string[]{"base","hover","push"}, new string[]{"UI/Button/Base/button-background-base", "UI/Button/Base/button-background-hover","UI/Button/Base/button-background-hover"})}};
+    {"base", new ButtonPath(new string[]{"base","hover","push"}, new string[]{"UI/Button/Base/button-background-base", "UI/Button/Base/button-background-hover","UI/Button/Base/button-background-hover"})},
+    {"basewide", new ButtonPath(new string[]{"base","hover","push"}, new string[]{"UI/Button/BaseWide/button-wide-base", "UI/Button/BaseWide/button-wide-hover","UI/Button/BaseWide/button-wide-push"})}};
 
     private static Dictionary<string, ButtonPath> storeItemData = new Dictionary<string, ButtonPath>(){
     {"bicycle", new ButtonPath(new string[]{"base","push"}, new string[]{"UI/Button/StoreItem/Bicycle-base", "UI/Button/StoreItem/Bicycle-hover"})},
