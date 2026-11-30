@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Elec : MonoBehaviour
 {
+    AudioS audioS;
     Video video;
     ElecSlider elecSlider;
     TextMeshProUGUI txt;
@@ -17,6 +18,7 @@ public class Elec : MonoBehaviour
 
     void Awake()
     {
+        audioS = FindFirstObjectByType<AudioS>();
         video = FindFirstObjectByType<Video>();
         video.SetPlaySpeed(multBase);
         elecSlider = FindAnyObjectByType<ElecSlider>();
@@ -29,7 +31,11 @@ public class Elec : MonoBehaviour
     {
         int elecTemp = (int)(elecBase * multBase * value);
         elecPlayer = Mathf.Clamp(elecPlayer + elecTemp, 0, battery);
-        if (battery <= elecPlayer) video.Pause();
+        if (battery <= elecPlayer)
+        {
+            video.Pause();
+            audioS.Stop();
+        }
         Show();
     }
 
