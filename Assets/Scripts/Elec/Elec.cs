@@ -20,10 +20,13 @@ public class Elec : MonoBehaviour
     {
         audioS = FindFirstObjectByType<AudioS>();
         video = FindFirstObjectByType<Video>();
-        video.SetPlaySpeed(multBase);
         elecSlider = FindAnyObjectByType<ElecSlider>();
-        elecSlider.SetMaxValue(battery);
         txt = GetComponent<TextMeshProUGUI>();
+    }
+    void Start()
+    {
+        video.SetPlaySpeed(multBase);
+        elecSlider.SetMaxValue(battery);
         txt.text = elecPlayer.ToString();
     }
 
