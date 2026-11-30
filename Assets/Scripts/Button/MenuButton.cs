@@ -29,6 +29,7 @@ public class MenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public void OnPointerDown(PointerEventData eventData)
     {
         rawImage.texture = Resources.Load<Texture2D>(Database.GetPath(type, "push"));
+        ButtonEventManager.TriggerButtonClick(type);
     }
 
 }
