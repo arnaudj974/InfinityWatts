@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class MoneySeller : MonoBehaviour
 {
+    AudioSource audioS;
     Money moneyPlayer;
     Elec elecPlayer;
     TextMeshProUGUI txt;
@@ -17,6 +18,7 @@ public class MoneySeller : MonoBehaviour
 
     void Start()
     {
+        audioS = GetComponent<AudioSource>();
         txt = transform.GetChild(0).GetComponent<TextMeshProUGUI>();
         moneyPlayer = FindFirstObjectByType<Money>();
         elecPlayer = FindFirstObjectByType<Elec>();
@@ -38,7 +40,7 @@ public class MoneySeller : MonoBehaviour
         while (true)
         {
             prixVenteTmp = System.MathF.Round(Random.Range(prixVenteFix - varNeg*prixVenteFix, prixVenteFix + varPos*prixVenteFix),2);
-            txt.text = $" 1 Watt = {prixVenteTmp} €";
+            txt.text = $"sell (1 watt = {prixVenteTmp} €)";
             txt.color = prixVenteTmp < prixVenteFix ? Color.red : Color.green;
             yield return new WaitForSeconds(timeMAJ);
         }
@@ -46,8 +48,12 @@ public class MoneySeller : MonoBehaviour
 
     void Sell()
     {
-        moneyPlayer.Sell((int)(elecPlayer.GetElec() * prixVenteTmp));
-        elecPlayer.ResetElec();
+        if (elecPlayer.GetElec() > 0)
+        {
+            moneyPlayer.Sell((int)(elecPlayer.GetElec() * prixVenteTmp));
+            elecPlayer.ResetElec();
+            audioS.Play();
+        }
     }
 
     public void SetPrixFix(float f)
