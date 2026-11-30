@@ -13,8 +13,8 @@ public class MenuInGame : MonoBehaviour
     {
         panelAmelio = GameObject.FindGameObjectWithTag("Panelamelio");
         panelStore = GameObject.FindGameObjectWithTag("StoreMenu");
-        buttonAmelio = GameObject.FindGameObjectWithTag("Upgrade").GetComponent<Button>();
-        ButtonEventManager.OnButtonClick += OnClickUpgrade;
+        //buttonAmelio = GameObject.FindGameObjectWithTag("Upgrade").GetComponent<Button>();
+        ButtonEventManager.OnButtonMenuClick += OnClickUpgrade;
         //if (buttonAmelio != null) buttonAmelio.onClick.AddListener(Panel);
         StartCoroutine(PanelOnStart());
     }
@@ -50,6 +50,6 @@ public class MenuInGame : MonoBehaviour
     }
     private void OnDisable()
     {
-        ButtonEventManager.OnButtonClick -= OnClickUpgrade;
+        ButtonEventManager.OnButtonMenuClick -= OnClickUpgrade;
     }
 }

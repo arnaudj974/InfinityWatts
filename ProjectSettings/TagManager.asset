@@ -16,6 +16,12 @@ TagManager:
   - Solar
   - Hydroelectricity
   - BaseWide
+  - Buttonamelio
+  - Buttonclic
+  - Panelamelio
+  - Buttonmoney
+  - Buttonelec
+  - StoreMenu
   layers:
   - Default
   - TransparentFX

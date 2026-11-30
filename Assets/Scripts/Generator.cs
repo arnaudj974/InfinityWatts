@@ -13,19 +13,21 @@ public class Generator : MonoBehaviour
     public TextMeshProUGUI generatorInfo;
     public Elec elecScript;
     public Video video;
-    private void Awake()
+    private void Start()
     {
-        button = GetComponent<Button>();
-        button.onClick.AddListener(UpgradeGen);
+        //button = GetComponent<Button>();
+        ButtonEventManager.OnButtonClick += UpgradeGen;
         video = FindFirstObjectByType<Video>();
         elecScript = FindAnyObjectByType<Elec>();
+        Debug.Log("Generator Awake "+ video);
     }
 
-    public void UpgradeGen()
+    public void UpgradeGen(string buttonName)
     {
-        switch (gameObject.tag)
+        Debug.Log("Generator UpgradeGen " + buttonName);
+        switch (buttonName)
         {
-            case "Bicycle":
+            case "bicycle":
                 elecScript.SetMult(1f);
                 upgradeName = "Vélo";
                 description = "Premier équipement pour génèrer de l'énergie.";
@@ -34,7 +36,7 @@ public class Generator : MonoBehaviour
                 elecScript.SetElecBase(5);
                 elecScript.SetBattery(1);
                 break;
-            case "Generator":
+            case "generator":
                 elecScript.SetMult(1f);
                 upgradeName = "Groupe électrogène";
                 description = "Plus puissant qu'un vélo.";
@@ -43,7 +45,7 @@ public class Generator : MonoBehaviour
                 elecScript.SetElecBase(20);
                 elecScript.SetBattery(2);
                 break;
-            case "Solar":
+            case "solar":
                 elecScript.SetMult(1f);
                 elecScript.SetElecBase(100);
                 elecScript.SetBattery(2);
@@ -52,7 +54,7 @@ public class Generator : MonoBehaviour
                 description = "Utilise le soleil pour faire le l'énergie.";
                 price = 14000;
                 break;
-            case "Windmill":
+            case "windmill":
                 elecScript.SetMult(1f);
                 elecScript.SetElecBase(500);
                 elecScript.SetBattery(2);
@@ -61,7 +63,7 @@ public class Generator : MonoBehaviour
                 description = "La puissance du vent converti en énergie.";
                 price = 140000;
                 break;
-            case "Hydroelectricity":
+            case "hydroelectricity":
                 elecScript.SetMult(1f);
                 elecScript.SetElecBase(2000);
                 elecScript.SetBattery(2);
@@ -70,7 +72,7 @@ public class Generator : MonoBehaviour
                 description = "L'eau et l'électricité ne font pas bon mélange (mais là, si).";
                 price = 940000;
                 break;
-            case "Biofuel":
+            case "biofuel":
                 elecScript.SetMult(1f);
                 elecScript.SetElecBase(10000);
                 elecScript.SetBattery(2);
@@ -79,7 +81,7 @@ public class Generator : MonoBehaviour
                 description = "De l'énergie BIO.";
                 price = 5300000;
                 break;
-            case "Nuclear":
+            case "nuclear":
                 elecScript.SetMult(1f);
                 elecScript.SetElecBase(50000);
                 elecScript.SetBattery(2);

@@ -38,6 +38,10 @@ public class MenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     {
         rawImage.texture = Resources.Load<Texture2D>(Database.GetPath(type, "push"));
         ButtonEventManager.TriggerButtonClick(type);
+        if(type == "upgrade" || type == "store")
+        {
+            ButtonEventManager.TriggerButtonMenuClick(type);
+        }
     }
 
 }
