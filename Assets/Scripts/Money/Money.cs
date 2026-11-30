@@ -20,7 +20,7 @@ public class Money : MonoBehaviour
 
     void Show()
     {
-        txt.text = money.ToString();
+          txt.text = money.ToString();
     }
 
     public int GetMoney()

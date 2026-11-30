@@ -10,8 +10,9 @@ public class MenuInGame : MonoBehaviour
     void Start()
     {
         panelAmelio = GameObject.FindGameObjectWithTag("Panelamelio");
-        buttonAmelio = GameObject.FindGameObjectWithTag("Buttonamelio").GetComponent<Button>();
-        if (buttonAmelio != null) buttonAmelio.onClick.AddListener(Panel);
+        buttonAmelio = GameObject.FindGameObjectWithTag("Upgrade").GetComponent<Button>();
+        ButtonEventManager.OnButtonClick += OnClickUpgrade;
+        //if (buttonAmelio != null) buttonAmelio.onClick.AddListener(Panel);
         StartCoroutine(PanelOnStart());
     }
 
@@ -25,5 +26,16 @@ public class MenuInGame : MonoBehaviour
         panelAmelio.SetActive(!isAmelioOpen);
         isAmelioOpen = !isAmelioOpen;
         ClickManager.InputBlocked = isAmelioOpen;
+    }
+    void OnClickUpgrade(string buttonName)
+    {
+        if (buttonName == "upgrade")
+        {
+            Panel();
+        }
+    }
+    private void OnDisable()
+    {
+        ButtonEventManager.OnButtonClick -= OnClickUpgrade;
     }
 }
