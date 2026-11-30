@@ -19,7 +19,11 @@ public class Generator : MonoBehaviour
         ButtonEventManager.OnButtonClick += UpgradeGen;
         video = FindFirstObjectByType<Video>();
         elecScript = FindAnyObjectByType<Elec>();
-        Debug.Log("Generator Awake "+ video);
+    }
+
+    void OnDestroy()
+    {
+        ButtonEventManager.OnButtonClick -= UpgradeGen;
     }
 
     public void UpgradeGen(string buttonName)

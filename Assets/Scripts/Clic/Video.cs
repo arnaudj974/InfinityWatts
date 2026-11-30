@@ -34,7 +34,7 @@ public class Video : MonoBehaviour
 
     public void PlaySec(bool nul)
     {
-        if (coroutPlay != null) StopCoroutine(coroutPlay);
+        if (isCoroutPlayStarted) StopCoroutine(coroutPlay);
         coroutPlay = StartCoroutine(PlayPause(nul));
     }
 
@@ -61,7 +61,6 @@ public class Video : MonoBehaviour
             7 => "nuclear",
             1 or _ => "velo"
         };
-        Debug.Log("Video SetVideo " + fileName);
         video.clip = Resources.Load<VideoClip>("Video/" + fileName);
         PlaySec(true);
     }
@@ -70,7 +69,6 @@ public class Video : MonoBehaviour
     {
         ind = i;
         SetVideo();
-        SaveManager.Instance.SetValue(s_ind, ind);
     }
 
     void Load()
