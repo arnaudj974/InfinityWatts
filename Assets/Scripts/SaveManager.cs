@@ -40,21 +40,17 @@ public class SaveManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
     }
-    void Start()
+
+    void OnEnable() { SceneManager.sceneLoaded += OnSceneLoaded; }
+    void OnDisable() { SceneManager.sceneLoaded -= OnSceneLoaded; }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        
-    }
-
-void OnEnable() { SceneManager.sceneLoaded += OnSceneLoaded; }
-void OnDisable() { SceneManager.sceneLoaded -= OnSceneLoaded; }
-
-void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-{
         Load();
         StartCoroutine(Save());
     }
 
-public bool GetExist()
+    public bool GetExist()
     {
         return PlayerPrefs.GetInt(exist, 0) == 0 ? false : true;
     }
@@ -87,7 +83,7 @@ public bool GetExist()
         PlayerPrefs.SetFloat(s, val);
     }
 
-    public void SetValue(string s,int val)
+    public void SetValue(string s, int val)
     {
         PlayerPrefs.SetInt(s, val);
     }
@@ -99,7 +95,7 @@ public bool GetExist()
 
     public void Load()
     {
-        if(GetContinu()) OnLoad?.Invoke();
+        if (GetContinu()) OnLoad?.Invoke();
     }
 
     IEnumerator Save()
