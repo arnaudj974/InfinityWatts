@@ -26,6 +26,7 @@ public class UpgradeManager : MonoBehaviour
     private void Start()
     {
         money = FindFirstObjectByType<Money>();
+        button.onClick.AddListener(() => UpgradeBonus(false));
         UpgradeButton(0);
     }
     private void Update()
@@ -440,7 +441,6 @@ public class UpgradeManager : MonoBehaviour
                 return;
         }
         upgradeIndex = i;
-        button.onClick.AddListener(() => UpgradeBonus(false));
         upgradeInfo.text = $"{upgradeName}\r\n{description}\r\n{price.ToString("N0", new CultureInfo("fr-FR"))} €";
     }
 }

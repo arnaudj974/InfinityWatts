@@ -1,3 +1,4 @@
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 
@@ -20,7 +21,7 @@ public class Money : MonoBehaviour
 
     void Show()
     {
-          txt.text = money.ToString();
+          txt.text = money.ToString("N0", new CultureInfo("fr-FR"));
     }
 
     public int GetMoney()

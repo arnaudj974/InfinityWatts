@@ -1,3 +1,4 @@
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 
@@ -8,8 +9,8 @@ public class Elec : MonoBehaviour
     ElecSlider elecSlider;
     TextMeshProUGUI txt;
     int elecPlayer = 0;
-    int battery = 100;
-    int elecBase = 5;
+    int battery = 1000000;
+    int elecBase = 50000;
     float multBase = 1;
     string s_elecPlayer = "elecPlayer";
     string s_battery = "elecBattery";
@@ -44,7 +45,7 @@ public class Elec : MonoBehaviour
 
     void Show()
     {
-        txt.text = elecPlayer.ToString();
+        txt.text = elecPlayer.ToString("N0", new CultureInfo("fr-FR"));
         elecSlider.SetValue(elecPlayer);
         elecSlider.SetMaxValue(battery);
     }
