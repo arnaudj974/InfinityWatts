@@ -15,11 +15,7 @@ TagManager:
   - Biofuel
   - Solar
   - Hydroelectricity
-  - Panelamelio
-  - Buttonclic
-  - Buttonmoney
-  - Buttonamelio
-  - Buttonelec
+  - BaseWide
   layers:
   - Default
   - TransparentFX

@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class AttackZone : MonoBehaviour
 {
+    AudioS audioS;
     Video video;
     Elec elec;
     float delaiHold = 0.2f;
@@ -18,6 +19,7 @@ public class AttackZone : MonoBehaviour
     {
         elec = FindFirstObjectByType<Elec>();
         video = GetComponent<Video>();
+        audioS = GetComponent<AudioS>();
     }
 
     void OnClick()
@@ -29,6 +31,7 @@ public class AttackZone : MonoBehaviour
     public void SimpleClick()
     {
         video.PlaySec(false);
+        audioS.Play(true);
         OnClick();
     }
 
@@ -36,12 +39,14 @@ public class AttackZone : MonoBehaviour
     {
         if(!isCoroutHoldStarted) coroutHold = StartCoroutine(HoldClick());
         video.Play();
+        audioS.Play(false);
     }
     public void StopHoldClick()
     {
         if (isCoroutHoldStarted)
         {
             video.Pause();
+            audioS.Stop();
             StopCoroutine(coroutHold);
             isCoroutHoldStarted = false;
         }
