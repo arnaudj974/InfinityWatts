@@ -15,6 +15,7 @@ TagManager:
   - Biofuel
   - Solar
   - Hydroelectricity
+  - BaseWide
   layers:
   - Default
   - TransparentFX
