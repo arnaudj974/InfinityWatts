@@ -4,7 +4,6 @@ using UnityEngine.UI;
 
 public class Menu : MonoBehaviour
 {
-    string sceneGame = "arnaud";
     Button butCont;
     Button butNew;
     Button butQuit;
@@ -25,7 +24,7 @@ public class Menu : MonoBehaviour
     void SceneGame(bool cont)
     {
         SaveManager.Instance.SetContinu(cont); //continue à false lorsqu'on lance une new game
-        SceneManager.LoadSceneAsync(sceneGame);
+        SceneManager.LoadSceneAsync(1);
     }
 
     void Quit()

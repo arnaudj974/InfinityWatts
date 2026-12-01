@@ -24,7 +24,7 @@ public class SaveManager : MonoBehaviour
         }
     }
 
-    float delaiSave = 60f;
+    float delaiSave = 10f;
     string exist = "SaveExist";
     string continu = "Continue";
     public static event Action OnLoad;

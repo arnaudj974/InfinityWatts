@@ -24,7 +24,7 @@ public class MoneyUpgrade : MonoBehaviour
 
     void Update()
     {
-        button.interactable = money.GetMoney() >= price ? true : false;
+        button.interactable = (money.GetMoney() >= price && Generator.genLvl > lvlUpgrade) ? true : false;
     }
 
     [ContextMenu("Upgrade++")]

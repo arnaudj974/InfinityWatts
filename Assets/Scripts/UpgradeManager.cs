@@ -1,7 +1,6 @@
 using System.Globalization;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class UpgradeManager : MonoBehaviour
@@ -31,13 +30,24 @@ public class UpgradeManager : MonoBehaviour
     }
     private void Update()
     {
-        button.interactable = money.GetMoney() >= price ? true : false;
+        button.interactable = (money.GetMoney() >= price && Generator.genLvl*8 > upgradeIndex) ? true : false;
     }
     public void UpgradeBonus(bool free)
     {
         if (money.Buy(price) || free) UpgradeButton(upgradeIndex + 1);
     }
-    public void UpgradeButton( int i )
+
+    public int GetIndex()
+    {
+        return upgradeIndex;
+    }
+    public void SetIndex(int i)
+    {
+        upgradeIndex = i*8;
+        UpgradeButton(upgradeIndex);
+        elecScript.SetMult(1f);
+    }
+    public void UpgradeButton(int i)
     {
         switch (i)
         {

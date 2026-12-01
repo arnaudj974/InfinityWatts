@@ -10,27 +10,26 @@ public class Generator : MonoBehaviour
     string s_lvl = "GeneratorLvl";
     public string upgradeName;
     public string description;
-    public int price;
-    public Button button;
-    public TextMeshProUGUI generatorInfo;
     public Elec elecScript;
     Money money;
+    UpgradeManager upgradeManager;
     public Video video;
     private void Start()
     {
         video = FindFirstObjectByType<Video>();
         elecScript = FindFirstObjectByType<Elec>();
         money = FindFirstObjectByType<Money>();
+        upgradeManager = FindFirstObjectByType<UpgradeManager>();
     }
     private void Awake()
     {
-        genLvl = 0;
+        genLvl = 1;
     }
     public void UpgradeGen(string buttonName)
     {
-        
-        int elec=0;
-        int generatorIndex=0;
+        int price = 0;
+        int elec = 0;
+        int generatorIndex = 0;
         switch (buttonName)
         {
             case "bicycle":
@@ -83,14 +82,16 @@ public class Generator : MonoBehaviour
                 price = 52000000;
                 break;
         }
-        if(genLvl < generatorIndex && money.Buy(price))
+        Debug.Log(upgradeManager.GetIndex() / 8 + " >= " + (generatorIndex - 1));
+        if (genLvl < generatorIndex && (upgradeManager.GetIndex()/8 >= generatorIndex - 1) && money.Buy(price))
         {
             Debug.Log("Generator UpgradeGen " + buttonName);
             elecScript.SetElecBase(elec);
             elecScript.SetBattery(2);
             elecScript.SetMult(1f);
-            video.SetIndex(generatorIndex-1);
+            video.SetIndex(generatorIndex - 1);
             genLvl = generatorIndex;
+            upgradeManager.SetIndex(generatorIndex - 1);
         }
     }
 

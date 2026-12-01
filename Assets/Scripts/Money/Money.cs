@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Globalization;
 using TMPro;
 using UnityEngine;
@@ -21,9 +22,14 @@ public class Money : MonoBehaviour
 
     void Show()
     {
-          txt.text = money.ToString("N0", new CultureInfo("fr-FR"));
+        txt.text = money.ToString("N0", new CultureInfo("fr-FR"));
     }
 
+    IEnumerator ShowC()
+    {
+        yield return new WaitForSeconds(0.1f);
+        txt.text = money.ToString("N0", new CultureInfo("fr-FR"));
+    }
     public int GetMoney()
     {
         return money;
@@ -34,7 +40,7 @@ public class Money : MonoBehaviour
         if (mon > money) return false;
 
         money -= mon;
-        Show();
+        StartCoroutine(ShowC());
         return true;
     }
 
@@ -46,7 +52,7 @@ public class Money : MonoBehaviour
     void Load()
     {
         money = SaveManager.Instance.GetValue(s_money);
-        Show();
+        StartCoroutine(ShowC());
     }
 
     void OnEnable()

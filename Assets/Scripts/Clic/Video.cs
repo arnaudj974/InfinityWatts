@@ -43,6 +43,12 @@ public class Video : MonoBehaviour
 
     public void SetPlaySpeed(float f)
     {
+        SetSpeed(f);
+    }
+
+    IEnumerator SetSpeed(float f)
+    {
+        yield return new WaitForSeconds(0.1f);
         video[ind].playbackSpeed = f;
     }
 
@@ -104,10 +110,20 @@ public class Video : MonoBehaviour
         }
     }
 
+    IEnumerator SetOrderCoroutine()
+    {
+        yield return new WaitForSeconds(0.1f);
+        for (int i = 0; i < 7; i++)
+        {
+            if (i != ind) sprite[i].sortingOrder = 0;
+            else sprite[i].sortingOrder = 1;
+        }
+    }
+
     void Load()
     {
         ind = SaveManager.Instance.GetValue(s_ind);
-        SetOrder();
+        StartCoroutine(SetOrderCoroutine());
     }
 
     void Save()
