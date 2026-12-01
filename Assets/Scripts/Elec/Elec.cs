@@ -26,7 +26,6 @@ public class Elec : MonoBehaviour
     }
     void Start()
     {
-        video.SetPlaySpeed(multBase);
         elecSlider.SetMaxValue(battery);
         txt.text = elecPlayer.ToString();
     }
@@ -92,6 +91,7 @@ public class Elec : MonoBehaviour
         elecPlayer=SaveManager.Instance.GetValue(s_elecPlayer);
         battery=SaveManager.Instance.GetValue(s_battery);
         multBase=SaveManager.Instance.GetValue(s_multBase, true);
+        video.SetPlaySpeed(multBase);
         Show();
     }
 

@@ -127,6 +127,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 555602864978997820, guid: fe6507123f2d0474ba81f9ed267a3970, type: 3}
+      propertyPath: m_Name
+      value: ButtonStore
+      objectReference: {fileID: 0}
     - target: {fileID: 2260052467724687035, guid: fe6507123f2d0474ba81f9ed267a3970, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0

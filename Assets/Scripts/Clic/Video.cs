@@ -4,32 +4,56 @@ using UnityEngine.Video;
 
 public class Video : MonoBehaviour
 {
-    VideoPlayer video;
+    VideoPlayer[] video = new VideoPlayer[7];
+    SpriteRenderer[] sprite = new SpriteRenderer[7];
     Coroutine coroutPlay;
     bool isCoroutPlayStarted;
     float timePlay=0.1f;
-    int ind;
+    int ind = 0;
     string s_ind="VideoIndex";
 
     void Awake()
     {
-        video = GetComponent<VideoPlayer>();
-        SetVideo();
+      /*  for(int i = 0; i < 7; i++)
+        {
+            ind = i;
+            
+            video[i] = transform.GetChild(i).GetComponent<VideoPlayer>();
+            sprite[i] = transform.GetChild(i).GetComponent<SpriteRenderer>();
+            SetVideo();
+        }
+        ind = 0;
+        SetOrder();*/
+    }
+
+    IEnumerator Start()
+    {
+        for (int i = 0; i < 7; i++)
+        {
+            ind = i;
+
+            video[i] = transform.GetChild(i).GetComponent<VideoPlayer>();
+            sprite[i] = transform.GetChild(i).GetComponent<SpriteRenderer>();
+            SetVideo();
+            yield return null;
+        }
+        ind = 0;
+        SetOrder();
     }
 
     public void SetPlaySpeed(float f)
     {
-        video.playbackSpeed = f;
+        video[ind].playbackSpeed = f;
     }
 
     public void Play()
     {
-        video.Play();
+        video[ind].Play();
     }
 
     public void Pause()
     {
-        video.Pause();
+        video[ind].Pause();
     }
 
     public void PlaySec(bool nul)
@@ -53,22 +77,31 @@ public class Video : MonoBehaviour
         string fileName;
         fileName = ind switch
         {
-            2 => "electrogen",
-            3 => "panneauSolaire",
-            4 => "eolienne",
-            5 => "barrage",
-            6 => "biofuel",
-            7 => "nuclear",
-            1 or _ => "velo"
+            1 => "electrogen",
+            2 => "panneauSolaire",
+            3 => "eolienne",
+            4 => "barrage",
+            5 => "biofuel",
+            6 => "nuclear",
+            0 or _ => "velo"
         };
-        video.clip = Resources.Load<VideoClip>("Video/" + fileName);
+        video[ind].clip = Resources.Load<VideoClip>("Video/" + fileName);
         PlaySec(true);
     }
 
     public void SetIndex(int i)
     {
         ind = i;
-        SetVideo();
+        SetOrder();
+    }
+
+    public void SetOrder()
+    {
+        for (int i = 0; i < 7; i++)
+        {
+            if (i != ind) sprite[i].sortingOrder = 0;
+            else sprite[i].sortingOrder = 1;
+        }
     }
 
     void Load()

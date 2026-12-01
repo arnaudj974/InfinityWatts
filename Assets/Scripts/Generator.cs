@@ -1,3 +1,4 @@
+using System.Data.SqlTypes;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,96 +6,111 @@ using UnityEngine.UI;
 public class Generator : MonoBehaviour
 {
     //public string[] generator = new string[] { "Pédale" , "Groupe électrogène" , "Panneau solaire" , "Éolienne" , "Barrage" , "Centre biofuel" , "Centrale nucléaire" 
-    public int generatorIndex;
+    public static int genLvl=0;
+    string s_lvl = "GeneratorLvl";
     public string upgradeName;
     public string description;
     public int price;
     public Button button;
     public TextMeshProUGUI generatorInfo;
     public Elec elecScript;
+    Money money;
     public Video video;
     private void Start()
     {
-        //button = GetComponent<Button>();
-        ButtonEventManager.OnButtonClick += UpgradeGen;
         video = FindFirstObjectByType<Video>();
         elecScript = FindAnyObjectByType<Elec>();
-    }
-
-    void OnDestroy()
-    {
-        ButtonEventManager.OnButtonClick -= UpgradeGen;
+        money = FindFirstObjectByType<Money>();
     }
 
     public void UpgradeGen(string buttonName)
     {
         Debug.Log("Generator UpgradeGen " + buttonName);
+        int elec=0;
+        int generatorIndex=0;
         switch (buttonName)
         {
             case "bicycle":
-                elecScript.SetMult(1f);
+                elec = 5;
                 upgradeName = "Vélo";
                 description = "Premier équipement pour génèrer de l'énergie.";
                 price = 0;
                 generatorIndex = 1;
-                elecScript.SetElecBase(5);
-                elecScript.SetBattery(1);
                 break;
             case "generator":
-                elecScript.SetMult(1f);
                 upgradeName = "Groupe électrogène";
                 description = "Plus puissant qu'un vélo.";
                 price = 2900;
                 generatorIndex = 2;
-                elecScript.SetElecBase(20);
-                elecScript.SetBattery(2);
+                elec = 20;
                 break;
             case "solar":
-                elecScript.SetMult(1f);
-                elecScript.SetElecBase(100);
-                elecScript.SetBattery(2);
+                elec = 100;
                 generatorIndex = 3;
                 upgradeName = "Panneau solaire";
                 description = "Utilise le soleil pour faire le l'énergie.";
                 price = 14000;
                 break;
             case "windmill":
-                elecScript.SetMult(1f);
-                elecScript.SetElecBase(500);
-                elecScript.SetBattery(2);
+                elec = 500;
                 generatorIndex = 4;
                 upgradeName = "Éolienne";
                 description = "La puissance du vent converti en énergie.";
                 price = 140000;
                 break;
             case "hydroelectricity":
-                elecScript.SetMult(1f);
-                elecScript.SetElecBase(2000);
-                elecScript.SetBattery(2);
+                elec = 2000;
                 generatorIndex = 5;
                 upgradeName = "Barrage";
                 description = "L'eau et l'électricité ne font pas bon mélange (mais là, si).";
                 price = 940000;
                 break;
             case "biofuel":
-                elecScript.SetMult(1f);
-                elecScript.SetElecBase(10000);
-                elecScript.SetBattery(2);
+                elec = 10000;
                 generatorIndex = 6;
                 upgradeName = "Centre biofuel";
                 description = "De l'énergie BIO.";
                 price = 5300000;
                 break;
             case "nuclear":
-                elecScript.SetMult(1f);
-                elecScript.SetElecBase(50000);
-                elecScript.SetBattery(2);
+                elec = 50000;
                 generatorIndex = 7;
                 upgradeName = "Centrale nucléaire";
                 description = "La puissance de la fission nuclèaire";
                 price = 52000000;
                 break;
         }
-        video.SetIndex(generatorIndex);
+        if(money.Buy(price) && genLvl < generatorIndex)
+        {
+            elecScript.SetElecBase(elec);
+            elecScript.SetBattery(2);
+            elecScript.SetMult(1f);
+            video.SetIndex(generatorIndex);
+            genLvl = generatorIndex;
+        }
+    }
+
+    void Save()
+    {
+        SaveManager.Instance.SetValue(s_lvl, genLvl);
+    }
+
+    void Load()
+    {
+        genLvl = SaveManager.Instance.GetValue(s_lvl);
+    }
+
+    void OnEnable()
+    {
+        SaveManager.OnLoad += Load;
+        SaveManager.OnSave += Save;
+        ButtonEventManager.OnButtonClick += UpgradeGen;
+    }
+
+    void OnDisable()
+    {
+        ButtonEventManager.OnButtonClick -= UpgradeGen;
+        SaveManager.OnLoad -= Load;
+        SaveManager.OnSave -= Save;
     }
 }
