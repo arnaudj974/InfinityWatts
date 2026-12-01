@@ -46,7 +46,7 @@ public class SaveManager : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        Load();
+        StartCoroutine(Load());
         StartCoroutine(Save());
     }
 
@@ -93,8 +93,9 @@ public class SaveManager : MonoBehaviour
         PlayerPrefs.Save();
     }
 
-    public void Load()
+    IEnumerator Load()
     {
+        yield return new WaitForSeconds(1f);
         if (GetContinu()) OnLoad?.Invoke();
     }
 

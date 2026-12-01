@@ -82,10 +82,8 @@ public class Generator : MonoBehaviour
                 price = 52000000;
                 break;
         }
-        Debug.Log(upgradeManager.GetIndex() / 8 + " >= " + (generatorIndex - 1));
         if (genLvl < generatorIndex && (upgradeManager.GetIndex()/8 >= generatorIndex - 1) && money.Buy(price))
         {
-            Debug.Log("Generator UpgradeGen " + buttonName);
             elecScript.SetElecBase(elec);
             elecScript.SetBattery(2);
             elecScript.SetMult(1f);

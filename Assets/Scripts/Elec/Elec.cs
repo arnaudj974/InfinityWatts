@@ -9,8 +9,8 @@ public class Elec : MonoBehaviour
     ElecSlider elecSlider;
     TextMeshProUGUI txt;
     int elecPlayer = 0;
-    int battery = 1000000;
-    int elecBase = 50000;
+    int battery = 100;
+    int elecBase = 5;
     float multBase = 1;
     string s_elecPlayer = "elecPlayer";
     string s_battery = "elecBattery";

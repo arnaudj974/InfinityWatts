@@ -25,11 +25,6 @@ public class Money : MonoBehaviour
         txt.text = money.ToString("N0", new CultureInfo("fr-FR"));
     }
 
-    IEnumerator ShowC()
-    {
-        yield return new WaitForSeconds(0.1f);
-        txt.text = money.ToString("N0", new CultureInfo("fr-FR"));
-    }
     public int GetMoney()
     {
         return money;
@@ -40,7 +35,7 @@ public class Money : MonoBehaviour
         if (mon > money) return false;
 
         money -= mon;
-        StartCoroutine(ShowC());
+        Show();
         return true;
     }
 
@@ -52,7 +47,7 @@ public class Money : MonoBehaviour
     void Load()
     {
         money = SaveManager.Instance.GetValue(s_money);
-        StartCoroutine(ShowC());
+        Show();
     }
 
     void OnEnable()
