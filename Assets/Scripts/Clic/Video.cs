@@ -107,7 +107,7 @@ public class Video : MonoBehaviour
     void Load()
     {
         ind = SaveManager.Instance.GetValue(s_ind);
-        SetVideo();
+        SetOrder();
     }
 
     void Save()

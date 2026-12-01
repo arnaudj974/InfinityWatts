@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public class Generator : MonoBehaviour
 {
     //public string[] generator = new string[] { "Pédale" , "Groupe électrogène" , "Panneau solaire" , "Éolienne" , "Barrage" , "Centre biofuel" , "Centrale nucléaire" 
-    public static int genLvl=0;
+    public static int genLvl;
     string s_lvl = "GeneratorLvl";
     public string upgradeName;
     public string description;
@@ -19,13 +19,16 @@ public class Generator : MonoBehaviour
     private void Start()
     {
         video = FindFirstObjectByType<Video>();
-        elecScript = FindAnyObjectByType<Elec>();
+        elecScript = FindFirstObjectByType<Elec>();
         money = FindFirstObjectByType<Money>();
     }
-
+    private void Awake()
+    {
+        genLvl = 0;
+    }
     public void UpgradeGen(string buttonName)
     {
-        Debug.Log("Generator UpgradeGen " + buttonName);
+        
         int elec=0;
         int generatorIndex=0;
         switch (buttonName)
@@ -80,12 +83,13 @@ public class Generator : MonoBehaviour
                 price = 52000000;
                 break;
         }
-        if(money.Buy(price) && genLvl < generatorIndex)
+        if(genLvl < generatorIndex && money.Buy(price))
         {
+            Debug.Log("Generator UpgradeGen " + buttonName);
             elecScript.SetElecBase(elec);
             elecScript.SetBattery(2);
             elecScript.SetMult(1f);
-            video.SetIndex(generatorIndex);
+            video.SetIndex(generatorIndex-1);
             genLvl = generatorIndex;
         }
     }
