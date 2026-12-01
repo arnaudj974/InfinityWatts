@@ -30,7 +30,7 @@ public class MoneyUpgrade : MonoBehaviour
     [ContextMenu("Upgrade++")]
     public void UpgradeBonus(bool free)
     {
-        if(money.Buy(price)||free) Upgrade(lvlUpgrade + 1);
+        if (free || money.Buy(price)) Upgrade(lvlUpgrade + 1);
     }
 
     public void Upgrade(int i)

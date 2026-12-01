@@ -9,7 +9,7 @@ public class UpgradeManager : MonoBehaviour
     public string upgradeName;
     public string description;
     public int price;
-
+    string s_lvl = "UpgradeGenIndex";
     TextMeshProUGUI upgradeInfo;
     Button button;
     Elec elecScript;
@@ -34,7 +34,7 @@ public class UpgradeManager : MonoBehaviour
     }
     public void UpgradeBonus(bool free)
     {
-        if (money.Buy(price) || free) UpgradeButton(upgradeIndex + 1);
+        if (free || money.Buy(price)) UpgradeButton(upgradeIndex + 1);
     }
 
     public int GetIndex()
@@ -452,5 +452,30 @@ public class UpgradeManager : MonoBehaviour
         }
         upgradeIndex = i;
         upgradeInfo.text = $"{upgradeName}\r\n{description}\r\n{price.ToString("N0", new CultureInfo("fr-FR"))} €";
+    }
+
+    void Save()
+    {
+        SaveManager.Instance.SetValue(s_lvl, upgradeIndex);
+    }
+
+    void Load()
+    {
+        while (upgradeIndex < SaveManager.Instance.GetValue(s_lvl))
+        {
+            UpgradeBonus(true);
+        }
+    }
+
+    void OnEnable()
+    {
+        SaveManager.OnLoad += Load;
+        SaveManager.OnSave += Save;
+    }
+
+    void OnDisable()
+    {
+        SaveManager.OnLoad -= Load;
+        SaveManager.OnSave -= Save;
     }
 }
