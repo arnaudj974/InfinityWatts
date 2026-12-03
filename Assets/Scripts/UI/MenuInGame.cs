@@ -26,6 +26,7 @@ public class MenuInGame : MonoBehaviour
         panelAmelio.SetActive(!isAmelioOpen);
         isAmelioOpen = !isAmelioOpen;
         ClickManager.InputBlocked = isAmelioOpen;
+        if(isStoreOpen && isAmelioOpen) StoreMenu();
     }
 
     void StoreMenu()
@@ -33,12 +34,14 @@ public class MenuInGame : MonoBehaviour
         isStoreOpen = !isStoreOpen;
         panelStore.SetActive(isStoreOpen);
         ClickManager.InputBlocked = isStoreOpen;
+        if(isAmelioOpen && isStoreOpen) Panel();
     }
     void OnClickUpgrade(string buttonName)
     {
         if (buttonName == "upgrade")
         {
             Panel();
+            
         }else if (buttonName == "store")
         {
             StoreMenu();
